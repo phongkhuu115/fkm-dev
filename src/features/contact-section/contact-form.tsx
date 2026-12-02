@@ -15,7 +15,6 @@ import {
 } from '@/components/ui';
 import { useState } from 'react';
 import { SendIcon } from 'lucide-react';
-import emailjs from '@emailjs/browser';
 
 type ContactFormData = {
   name: string;

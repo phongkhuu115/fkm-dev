@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { format } from "date-fns";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(req: Request) {
   try {
     const payload = await req.json()
@@ -21,7 +23,7 @@ export async function POST(req: Request) {
     });
 
     if (!res.ok) {
-      const text = await res.text().catch((error) => {
+      const text = await res.text().catch(() => {
         return "Server Error"
       });
       return NextResponse.json({ error: text }, { status: 502 });

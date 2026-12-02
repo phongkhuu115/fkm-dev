@@ -5,6 +5,8 @@ import { Quote } from "@/features/quote";
 import { ScrollDownIndicator } from "@/features/scroll-down-indicator";
 import { Skills } from "@/features/skills/skills";
 
+export const dynamic = "force-static";
+
 export default function Home() {
   return (
     <div className="space-y-20 mb-4">
