@@ -1,53 +1,61 @@
-'use client';
+"use client"
 
-import { Badge } from '@/components/ui/badge';
-import { Flame, LucideIcon } from 'lucide-react';
-import { motion } from 'motion/react';
+import { Badge } from "@/components/ui/badge"
+import { LucideIcon } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
 
 export const SkillItem = (props: {
   item: {
-    skills: string[];
-    title: string;
-    main?: boolean;
-  };
-  icon: LucideIcon;
-  index: number;
+    skills: string[]
+    title: string
+    summary: string
+    main?: boolean
+  }
+  icon: LucideIcon
+  index: number
 }) => {
-  const { item, icon: Icon, index } = props;
+  const { item, icon: Icon, index } = props
+  const reduceMotion = useReducedMotion()
 
   return (
     <motion.div
-      initial={{ opacity: 0, translateY: -16 }}
+      initial={reduceMotion ? false : { opacity: 0, translateY: 12 }}
       whileInView={{ opacity: 1, translateY: 0 }}
       viewport={{ once: true }}
       transition={{
-        delay: 0.2 * index,
-        duration: 1
+        delay: reduceMotion ? 0 : 0.08 * index,
+        duration: 0.45,
       }}
-      className='bg-background border border-primary rounded-lg p-4 min-w-[200px] relative'>
+      className="relative min-w-0 rounded-lg border border-primary/60 bg-background p-4 pt-5"
+    >
       {item.main && (
-        <Badge className='bg-tertiary absolute -top-2 right-2'>
-          <Flame />
-          Most Efficient
+        <Badge
+          variant="outline"
+          className="absolute -top-2.5 right-3 border-success/70 bg-background text-success"
+        >
+          $ primary · Core
         </Badge>
       )}
-      {/* Header */}
-      <div className='flex items-center gap-2 mb-3'>
-        <Icon className='w-4 h-4 text-primary' />
-        <h3 className='text-white font-medium text-sm'>{item.title}</h3>
+
+      <div className="mb-1 flex items-center gap-2">
+        <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+        <h3 className="text-sm font-semibold text-white">{item.title}</h3>
       </div>
+      <p className="mb-3 text-xs leading-relaxed text-white/70">{item.summary}</p>
 
-      {/* Separator */}
-      <div className='h-px bg-primary mb-3'></div>
+      <div className="mb-3 h-px bg-primary/50" />
 
-      {/* Skills */}
-      <div className='flex flex-col gap-2'>
-        {item.skills.map(skill => (
-          <Badge key={skill} className='text-sm font-medium'>
+      <div className="flex flex-wrap gap-1.5">
+        {item.skills.map((skill) => (
+          <Badge
+            key={skill}
+            variant="outline"
+            className="border-primary/55 bg-primary/10 font-primary text-xs font-medium text-primary"
+          >
             {skill}
           </Badge>
         ))}
       </div>
     </motion.div>
-  );
-};
+  )
+}
