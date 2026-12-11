@@ -9,8 +9,9 @@ import { useCallback } from "react"
 const projects = [
   {
     name: 'vHandicap',
+    outcome: 'Official USGA handicap app used by 100k+ Vietnamese golfers.',
     thumbnail: "https://golfnews.vn/images/post/rrJk4v113rCckcmR_720.png",
-    technologies: "React Native, ReactJS, Firebase, ExpressJS, NestJS, Firebase, Docker",
+    technologies: "React Native, ReactJS, Firebase, ExpressJS, NestJS, Docker",
     generalDescription: () => (
       <Description>
         <DescriptionItem>vHandicap is the only app in Vietnam, owned by VGA and developed by VGS Holding, that applies USGA Handicap rules and is officially recognized by the USGA.</DescriptionItem>
@@ -25,12 +26,15 @@ const projects = [
         <DescriptionItem>Implement a shared mobile library for the app.</DescriptionItem>
       </Description>
     ),
-    link: "https://play.google.com/store/apps/details?id=com.golfervn.vga.vgagolfer&hl=vi"
+    link: "https://play.google.com/store/apps/details?id=com.golfervn.vga.vgagolfer&hl=vi",
+    linkLabel: "View on Play Store",
+    linkHint: "$ open play.google.com",
   },
   {
     name: 'PickleRank',
+    outcome: 'Mobile product for pickleball rankings, tournaments, and court booking.',
     thumbnail: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e7/86/54/e78654b6-6bcd-c991-7a7d-35d4fdaf875a/Simulator_Screenshot_-_iPad_Air_11-inch__U0028M2_U0029_-_2025-05-25_at_22.02.04.png/626x0w.webp",
-    technologies: "React Native, ReactJS, Firebase, ExpressJS, Firebase, Docker",
+    technologies: "React Native, ReactJS, Firebase, ExpressJS, Docker",
     generalDescription: () => (
       <Description>
         <DescriptionItem>PickleRank is a mobile app that allows you to track your pickleball ranking and elo rating.</DescriptionItem>
@@ -44,10 +48,13 @@ const projects = [
         <DescriptionItem>Implement real-time ranking calculations and tournament brackets</DescriptionItem>
       </Description>
     ),
-    link: "https://play.google.com/store/apps/details?id=com.picklerank&hl=en"
+    link: "https://play.google.com/store/apps/details?id=com.picklerank&hl=en",
+    linkLabel: "View on Play Store",
+    linkHint: "$ open play.google.com",
   },
   {
     name: 'Hue International Hospital',
+    outcome: 'Hospital web platform with appointment booking, CMS, and CRM.',
     thumbnail: "https://bvquoctehue.com/opengraph-image.png",
     technologies: "ReactJS, NextJS, Vite, NestJS, Minio, Docker",
     generalDescription: () => (
@@ -64,7 +71,9 @@ const projects = [
         <DescriptionItem>Deploy and debug the web applications system</DescriptionItem>
       </Description>
     ),
-    link: "https://bvquoctehue.com/"
+    link: "https://bvquoctehue.com/",
+    linkLabel: "Visit live site",
+    linkHint: "$ open live site",
   }
 ]
 

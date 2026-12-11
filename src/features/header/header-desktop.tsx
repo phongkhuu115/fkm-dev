@@ -2,16 +2,10 @@
 
 import Link from "next/link"
 import { Container } from "../layout"
-import { hrefs, IHref } from "./data"
+import { hrefs } from "./data"
 import { Href } from "./href"
 
 export const HeaderDesktop = () => {
-  const renderHref = (href: IHref) => {
-    return (
-      <Href href={href} />
-    )
-  }
-
   return (
     <header className="pt-8 hidden sm:block">
       <Container>
@@ -24,7 +18,9 @@ export const HeaderDesktop = () => {
             </Link>
           </div>
           <div className="flex items-center gap-8">
-            {hrefs.map(renderHref)}
+            {hrefs.map((href) => (
+              <Href key={href.path} href={href} />
+            ))}
           </div>
         </div>
       </Container >

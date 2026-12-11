@@ -16,19 +16,22 @@ export const IntroductionParagraphs = () => {
     <ShowOnEnterView>
       <div className="space-y-6 text-white flex-1">
         <h1 className="font-semibold text-4xl">
-          Hi <span className="wave-hand">👋</span>, I'm a <span className="text-primary">Full Stack Developer</span> from Vietnam with a strong focus on web development.
+          Hi <span className="wave-hand">👋</span>, I&apos;m a <span className="text-primary">Full Stack Developer</span> from Vietnam with a strong focus on web development.
         </h1>
-        <p className="text-primary">
-          With over 2 years of experience, I specialize in building robust and scalable web applications
+        <p className="text-sm sm:text-base text-white/75 font-primary tracking-wide">
+          Full Stack · 2+ years · VG Corp · Vietnam
         </p>
-        <div className="flex items-center gap-4">
+        <p className="text-primary">
+          I build robust, scalable web and mobile products — and this site is a bit of a terminal playground on purpose.
+        </p>
+        <div className="flex flex-wrap items-center gap-4">
           <Link href="#contact">
             <Button type="button">
-              Contact me!!
+              Contact me
             </Button>
           </Link>
           <Button variant="outline" className="flex gap-2" onClick={handleDownloadResume}>
-            Download Resume <Download />
+            Download Resume <Download aria-hidden />
           </Button>
         </div>
       </div>

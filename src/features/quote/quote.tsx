@@ -3,18 +3,21 @@ import { SVG } from "@/components/ui/svg"
 
 export const Quote = () => {
   return (
-    <section className="flex flex-col items-center justify-center">
+    <section className="flex justify-center" aria-label="Favorite quote">
       <ShowOnEnterView>
-        <div className="flex flex-col">
-          <span className="text-center box-border border border-primary px-6 py-4 relative">
-            <SVG path="icons.quote" className="w-[40px] h-[40px] absolute -top-4 left-4" />
-            Yesterday is history. Tomorrow is a mystery. Today is a gift. That’s why we call it ‘The Present’
-            <SVG path="icons.quote" className="w-[40px] h-[40px] absolute -bottom-6 right-4" />
-          </span>
-          <span className="px-6 py-4 border border-primary font-semibold max-w-fit self-end">
-            - Kung Fu Panda (2008)
-          </span>
-        </div>
+        <figure className="mx-auto w-full max-w-xl border border-primary bg-background px-8 py-8">
+          <blockquote className="relative m-0 text-center text-sm text-white/80 sm:text-base">
+            <span className="mb-4 flex justify-center text-primary" aria-hidden>
+              <SVG path="icons.quote" className="h-5 w-8" />
+            </span>
+            <p className="m-0 leading-relaxed">
+              Yesterday is history. Tomorrow is a mystery. Today is a gift.
+            </p>
+          </blockquote>
+          <figcaption className="mt-5 text-right text-sm font-semibold leading-normal text-primary">
+            — Kung Fu Panda (2008)
+          </figcaption>
+        </figure>
       </ShowOnEnterView>
     </section>
   )

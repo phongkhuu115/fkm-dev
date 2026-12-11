@@ -26,26 +26,41 @@ export const FloatingContactMethods = () => {
         viewport={{ once: true }}
         transition={{ delay: 0.1 * index, duration: 0.2 }}>
         <Tooltip>
-          <TooltipTrigger className='rounded-full bg-tertiary p-2'>
-            <a href={method.href} target='_blank' rel='noopener noreferrer'>
-              <method.icon className='w-4 h-4 text-white' />
+          <TooltipTrigger asChild>
+            <a
+              href={method.href}
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label={method.platform}
+              className='inline-flex rounded-full bg-tertiary p-2 text-white hover:scale-105 transition-transform'
+            >
+              <method.icon className='w-4 h-4' aria-hidden />
             </a>
           </TooltipTrigger>
           <TooltipContent side='right' className='z-10'>
-            <a href={method.href} target='_blank' rel='noopener noreferrer'>
-              {method.value}
-            </a>
+            {method.value}
           </TooltipContent>
         </Tooltip>
       </motion.div>
     );
   };
+
   return (
-    <div className='fixed top-0 left-4 space-y-2 hidden sm:block'>
-      <div className='flex justify-center'>
-        <motion.div initial={{ height: 0 }} animate={{ height: 250 }} transition={{ duration: 0.5 }} className=' w-[1px] bg-primary'></motion.div>
+    <aside
+      aria-label="Social links"
+      className='fixed top-32 left-2 lg:left-3 space-y-2 hidden sm:flex sm:flex-col sm:items-center z-20 pointer-events-none'
+    >
+      <div className='flex justify-center pointer-events-none'>
+        <motion.div
+          initial={{ height: 0 }}
+          animate={{ height: 64 }}
+          transition={{ duration: 0.5 }}
+          className='w-px bg-primary'
+        />
       </div>
-      {contactMethods.map(renderContactMethods)}
-    </div>
+      <div className='flex flex-col items-center gap-2 pointer-events-auto'>
+        {contactMethods.map(renderContactMethods)}
+      </div>
+    </aside>
   );
 };

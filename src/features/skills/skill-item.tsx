@@ -43,7 +43,7 @@ export const SkillItem = (props: {
       {/* Skills */}
       <div className='flex flex-col gap-2'>
         {item.skills.map(skill => (
-          <Badge key={skill} className='text-white text-sm font-medium'>
+          <Badge key={skill} className='text-sm font-medium'>
             {skill}
           </Badge>
         ))}

@@ -2,9 +2,10 @@
 
 import { SectionHeader } from "@/components/common"
 import { GeneralItem } from "./general-item"
-import { useCallback } from "react"
-import { BookA, Bot, Cloud, CodeXml, Database, icons, MonitorCog, TestTube } from "lucide-react"
+import { useCallback, useState } from "react"
+import { BookA, Bot, Cloud, CodeXml, Database, MonitorCog, TestTube } from "lucide-react"
 import { SkillItem } from "./skill-item"
+import { Button } from "@/components/ui/button"
 
 const generals = ['Javascript', 'Typescript', 'Python', 'Mobile App Development', 'Web Development', 'Desktop App Development']
 
@@ -47,7 +48,16 @@ const skillSets = [
   }
 ]
 
+const INITIAL_GENERALS = 3
+const INITIAL_SKILL_SETS = 3
+
 export const Skills = () => {
+  const [showAllGenerals, setShowAllGenerals] = useState(false)
+  const [showAllSkills, setShowAllSkills] = useState(false)
+
+  const visibleGenerals = showAllGenerals ? generals : generals.slice(0, INITIAL_GENERALS)
+  const visibleSkillSets = showAllSkills ? skillSets : skillSets.slice(0, INITIAL_SKILL_SETS)
+
   const renderGeneral = useCallback((language: string, index: number) => {
     return <GeneralItem key={language} language={language} index={index} />
   }, [])
@@ -59,12 +69,33 @@ export const Skills = () => {
   return (
     <section id="skills" className="space-y-4">
       <SectionHeader title="skills" />
-      <div className="flex flex-wrap items-center gap-4">
-        {generals.map(renderGeneral)}
+      <div className="flex items-center gap-3 overflow-x-auto snap-x snap-mandatory pb-1 -mx-1 px-1 md:flex-wrap md:overflow-visible">
+        {visibleGenerals.map(renderGeneral)}
+        {!showAllGenerals && generals.length > INITIAL_GENERALS && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="font-primary snap-start shrink-0"
+            onClick={() => setShowAllGenerals(true)}
+          >
+            $ ls --more (+{generals.length - INITIAL_GENERALS})
+          </Button>
+        )}
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {skillSets.map(renderSkillSet)}
+        {visibleSkillSets.map(renderSkillSet)}
       </div>
+      {!showAllSkills && skillSets.length > INITIAL_SKILL_SETS && (
+        <Button
+          type="button"
+          variant="outline"
+          className="font-primary"
+          onClick={() => setShowAllSkills(true)}
+        >
+          $ tree skills --expand (+{skillSets.length - INITIAL_SKILL_SETS} categories)
+        </Button>
+      )}
     </section>
   )
 }

@@ -22,7 +22,7 @@ export const HeaderMobile = () => {
 
   const renderHref = (href: IHref) => {
     return (
-      <div onClick={() => setOpen(false)}>
+      <div key={href.path} onClick={() => setOpen(false)}>
         <Href href={href} />
       </div>
     )
@@ -30,10 +30,17 @@ export const HeaderMobile = () => {
 
   const renderContactMethod = (method: IContactMethod) => {
     return (
-      <Link href={{
-        pathname: method.href
-      }} target="_blank" rel="noopener noreferrer" className="!text-2xl">
-        <method.icon className="h-8 w-8 text-tertiary/70 hover:text-tertiary transition-colors duration-300"></method.icon>
+      <Link
+        href={method.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={method.platform}
+        className="!text-2xl"
+      >
+        <method.icon
+          className="h-8 w-8 text-tertiary/70 hover:text-tertiary transition-colors duration-300"
+          aria-hidden
+        />
       </Link>
     )
   }
@@ -50,8 +57,12 @@ export const HeaderMobile = () => {
             </Link>
           </div>
           <Sheet open={open} onOpenChange={handleOpenChange}>
-            <SheetTrigger onClick={() => setOpen(true)}>
-              <Menu className="text-primary" />
+            <SheetTrigger
+              onClick={() => setOpen(true)}
+              aria-label="Open navigation"
+              className="rounded-md p-1"
+            >
+              <Menu className="text-primary" aria-hidden />
             </SheetTrigger>
             <SheetContent className="w-screen flex flex-col justify-between px-8 py-16">
               <div className="flex flex-col gap-8">

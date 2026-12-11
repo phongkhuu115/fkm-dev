@@ -2,7 +2,8 @@
 
 import { SectionHeader } from "@/components/common"
 import { AchievementItem } from "./achievement-item"
-import { useCallback } from "react"
+import { useCallback, useState } from "react"
+import { Button } from "@/components/ui/button"
 
 const achievements = [
   {
@@ -46,15 +47,37 @@ const achievements = [
 ]
 
 export const Achievements = () => {
+  const [expanded, setExpanded] = useState(false)
+
   const renderAchievement = useCallback((achievement: typeof achievements[0], index: number) => {
     return <AchievementItem key={achievement.title} achievement={achievement} index={index} />
   }, [])
 
   return (
-    <section id="achievements" className="space-y-8">
+    <section id="achievements" className="space-y-4">
       <SectionHeader title="achievements" />
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {achievements.map(renderAchievement)}
+      <div className="border border-primary/40 rounded-md p-4 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p className="text-sm text-white/70 font-mono">
+            <span className="text-success">$ cat</span> publications.md
+            <span className="text-white/40"> · {achievements.length} entries</span>
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="font-primary w-fit"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((value) => !value)}
+          >
+            {expanded ? "$ less publications" : "$ cat publications --open"}
+          </Button>
+        </div>
+        {expanded && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+            {achievements.map(renderAchievement)}
+          </div>
+        )}
       </div>
     </section>
   )

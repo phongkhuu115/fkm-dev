@@ -1,5 +1,5 @@
-import { ComingSoon } from "@/components/common";
+import { AboutMe } from "@/features/about-me"
 
-export default function AboutMe() {
-  return <ComingSoon />
+export default function AboutMePage() {
+  return <AboutMe />
 }

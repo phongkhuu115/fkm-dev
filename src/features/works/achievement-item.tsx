@@ -39,7 +39,7 @@ export const AchievementItem = ({ achievement, index }: AchievementItemProps) =>
         delay: 0.1 * index,
         duration: 0.6
       }}
-      className="bg-background border border-primary/30 rounded-lg overflow-hidden hover:border-primary/60 transition-all duration-300 group"
+      className="bg-background border border-primary/20 rounded-lg overflow-hidden hover:border-primary/40 transition-all duration-300 group opacity-95"
     >
       {/* Header with Icon */}
       <div className="p-6 pb-4">
@@ -49,7 +49,7 @@ export const AchievementItem = ({ achievement, index }: AchievementItemProps) =>
           </div>
 
           <div className="flex-1 space-y-3">
-            <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors duration-300 leading-tight">
+            <h3 className="text-base font-semibold text-white/90 group-hover:text-primary transition-colors duration-300 leading-tight">
               {achievement.title}
             </h3>
             <p className="text-white/70 text-sm leading-relaxed">
@@ -79,7 +79,7 @@ export const AchievementItem = ({ achievement, index }: AchievementItemProps) =>
                 className="group/link h-auto py-2 px-3 border-primary/30 hover:border-primary/60 transition-all duration-300"
               >
                 <ExternalLink className="w-3 h-3 text-primary group-hover/link:scale-110 transition-transform duration-300" />
-                <span className="text-white text-xs font-medium ml-1 group-hover/link:text-black">
+                <span className="text-xs font-medium ml-1">
                   {link.title}
                 </span>
               </Button>

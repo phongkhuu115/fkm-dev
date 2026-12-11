@@ -168,16 +168,16 @@ export function ContactForm() {
 
           {/* Status Messages */}
           {submitStatus === 'success' && (
-            <div className='p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 animate-in fade-in-0 slide-in-from-top-1'>
-              <p className='font-medium'>Message sent successfully! 🎉</p>
-              <p className='text-sm'>I'll get back to you soon!</p>
+            <div className='p-4 rounded-lg bg-background border border-success text-success animate-in fade-in-0 slide-in-from-top-1'>
+              <p className='font-medium'>$ send --ok · Message delivered 🎉</p>
+              <p className='text-sm text-white/80'>I&apos;ll get back to you soon!</p>
             </div>
           )}
 
           {submitStatus === 'error' && (
-            <div className='p-4 rounded-lg bg-red-50 border border-red-200 text-red-800 animate-in fade-in-0 slide-in-from-top-1'>
-              <p className='font-medium'>Oops! Something went wrong 😅</p>
-              <p className='text-sm'>
+            <div className='p-4 rounded-lg bg-background border border-destructive text-secondary animate-in fade-in-0 slide-in-from-top-1'>
+              <p className='font-medium'>$ send --fail · Something went wrong 😅</p>
+              <p className='text-sm text-white/80'>
                 Please try again or contact me directly.
               </p>
             </div>
